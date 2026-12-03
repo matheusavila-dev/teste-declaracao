@@ -1,116 +1,374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Para você</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme: dark;
-  --bg:#1b1210; --ink:#f1e6da; --muted:#b69b8c; --accent:#d9a08f; --line:#5a4038;
-  --paper:#f6f1ea; --slot:#e4d9cc; --slot-ink:#8a7466;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    color-scheme: light;
-    --bg:#f3ece3; --ink:#2b1c18; --muted:#7d6558; --accent:#a8574a; --line:#cdb8a8;
-  }
-}
-:root[data-theme="dark"]{color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Para você</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #1b1210;
+        --ink: #f1e6da;
+        --muted: #b69b8c;
+        --accent: #d9a08f;
+        --line: #5a4038;
+        --paper: #f6f1ea;
+        --slot: #e4d9cc;
+        --slot-ink: #8a7466;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          color-scheme: light;
+          --bg: #f3ece3;
+          --ink: #2b1c18;
+          --muted: #7d6558;
+          --accent: #a8574a;
+          --line: #cdb8a8;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-/* Topo */
-.top{text-align:center;padding:96px 0 72px}
-.top h1{font-weight:400;font-style:italic;font-size:clamp(2.6rem,8vw,4.8rem);line-height:1.1;margin:0 0 16px}
-.top p{margin:0 auto;max-width:34ch;font-size:1.25rem;color:var(--muted)}
+      /* Topo */
+      .top {
+        text-align: center;
+        padding: 96px 0 72px;
+      }
+      .top h1 {
+        font-weight: 400;
+        font-style: italic;
+        font-size: clamp(2.6rem, 8vw, 4.8rem);
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+      .top p {
+        margin: 0 auto;
+        max-width: 34ch;
+        font-size: 1.25rem;
+        color: var(--muted);
+      }
 
-/* Estrofes */
-.poem{position:relative}
-.stanza{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0}
-.stanza.right .photo{order:2}
-.stanza.right .verse{order:1;text-align:right}
-.photo{display:flex;justify-content:center}
-.polaroid{width:min(100%,340px);background:var(--paper);padding:14px 14px 64px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-2deg)}
-.stanza.right .polaroid{transform:rotate(2deg)}
-.slot{aspect-ratio:4/5;background:var(--slot);color:var(--slot-ink);border:2px dashed #b8a696;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-style:italic;text-align:center;padding:12px}
-.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+      /* Estrofes */
+      .poem {
+        position: relative;
+      }
+      .stanza {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+        padding: 56px 0;
+      }
+      .stanza.right .photo {
+        order: 2;
+      }
+      .stanza.right .verse {
+        order: 1;
+        text-align: right;
+      }
+      .photo {
+        display: flex;
+        justify-content: center;
+      }
+      .polaroid {
+        width: min(100%, 340px);
+        background: var(--paper);
+        padding: 14px 14px 64px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        transform: rotate(-2deg);
+      }
+      .stanza.right .polaroid {
+        transform: rotate(2deg);
+      }
+      .slot {
+        aspect-ratio: 4/5;
+        background: var(--slot);
+        color: var(--slot-ink);
+        border: 2px dashed #b8a696;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        font-style: italic;
+        text-align: center;
+        padding: 12px;
+      }
+      .polaroid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+      }
 
-/* Título + cantor antes do trecho */
-.song{margin:0 0 18px;font-size:1.05rem;color:var(--accent);line-height:1.3}
-.song b{font-weight:600;display:block;font-size:1.15rem}
-.song span{color:var(--muted);font-style:italic}
-.lyric{margin:0;font-size:clamp(1.35rem,2.6vw,1.75rem);font-style:italic;font-weight:400;white-space:pre-line}
+      /* Título + cantor antes do trecho */
+      .song {
+        margin: 0 0 18px;
+        font-size: 1.05rem;
+        color: var(--accent);
+        line-height: 1.3;
+      }
+      .song b {
+        font-weight: 600;
+        display: block;
+        font-size: 1.15rem;
+      }
+      .song span {
+        color: var(--muted);
+        font-style: italic;
+      }
+      .lyric {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+        font-style: italic;
+        font-weight: 400;
+        white-space: pre-line;
+      }
 
-/* Divisão entre trechos: o poema segue, mas cada trecho é percebido */
-.divider{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
-.divider::before,.divider::after{content:"";width:1px;height:48px;background:var(--line)}
-.divider i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+      /* Divisão entre trechos: o poema segue, mas cada trecho é percebido */
+      .divider {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        width: 1px;
+        height: 48px;
+        background: var(--line);
+      }
+      .divider i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
 
-/* Final */
-.end{text-align:center;padding:72px 0 120px}
-.polaroid{cursor:pointer}
-.polaroid:focus-visible,.close:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.modal{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:rgba(10,6,5,.82)}
-.modal[hidden]{display:none}
-.flip{width:min(86vw,340px);aspect-ratio:340/468;perspective:1200px}
-.back{width:100%;height:100%;background:var(--paper);box-shadow:0 18px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:40px 32px;transform:rotate(1.5deg);backface-visibility:hidden}
-.modal.open .back{animation:turn .6s ease-out}
-@keyframes turn{from{transform:rotateY(180deg) rotate(1.5deg)}to{transform:rotateY(0) rotate(1.5deg)}}
-.hand{margin:0;font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-size:clamp(1.7rem,6vw,2.1rem);line-height:1.35;color:#2b3350;text-align:center;white-space:pre-line;transform:rotate(-2deg)}
-.close{font:inherit;font-size:1.15rem;color:#f1e6da;background:none;border:1px solid #8a7466;border-radius:999px;padding:6px 22px;cursor:pointer}
-.modal.closing{animation:fadeout .4s ease-in forwards}
-.modal.closing .back{animation:turnout .4s ease-in forwards}
-@keyframes fadeout{to{opacity:0}}
-@keyframes turnout{from{transform:rotateY(0) rotate(1.5deg) scale(1)}to{transform:rotateY(90deg) rotate(1.5deg) scale(.9)}}
-@media (prefers-reduced-motion:reduce){.modal.open .back,.modal.closing,.modal.closing .back{animation:none}}
-.end p{margin:0 auto;max-width:36ch;font-size:1.5rem;font-style:italic}
+      /* Final */
+      .end {
+        text-align: center;
+        padding: 72px 0 120px;
+      }
+      .polaroid {
+        cursor: pointer;
+      }
+      .polaroid:focus-visible,
+      .close:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+        background: rgba(10, 6, 5, 0.82);
+      }
+      .modal[hidden] {
+        display: none;
+      }
+      .flip {
+        width: min(86vw, 340px);
+        aspect-ratio: 340/468;
+        perspective: 1200px;
+      }
+      .back {
+        width: 100%;
+        height: 100%;
+        background: var(--paper);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 32px;
+        transform: rotate(1.5deg);
+        backface-visibility: hidden;
+      }
+      .modal.open .back {
+        animation: turn 0.6s ease-out;
+      }
+      @keyframes turn {
+        from {
+          transform: rotateY(180deg) rotate(1.5deg);
+        }
+        to {
+          transform: rotateY(0) rotate(1.5deg);
+        }
+      }
+      .hand {
+        margin: 0;
+        font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+        font-size: clamp(1.7rem, 6vw, 2.1rem);
+        line-height: 1.35;
+        color: #2b3350;
+        text-align: center;
+        white-space: pre-line;
+        transform: rotate(-2deg);
+      }
+      .close {
+        font: inherit;
+        font-size: 1.15rem;
+        color: #f1e6da;
+        background: none;
+        border: 1px solid #8a7466;
+        border-radius: 999px;
+        padding: 6px 22px;
+        cursor: pointer;
+      }
+      .modal.closing {
+        animation: fadeout 0.4s ease-in forwards;
+      }
+      .modal.closing .back {
+        animation: turnout 0.4s ease-in forwards;
+      }
+      @keyframes fadeout {
+        to {
+          opacity: 0;
+        }
+      }
+      @keyframes turnout {
+        from {
+          transform: rotateY(0) rotate(1.5deg) scale(1);
+        }
+        to {
+          transform: rotateY(90deg) rotate(1.5deg) scale(0.9);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .modal.open .back,
+        .modal.closing,
+        .modal.closing .back {
+          animation: none;
+        }
+      }
+      .end p {
+        margin: 0 auto;
+        max-width: 36ch;
+        font-size: 1.5rem;
+        font-style: italic;
+      }
 
-.mini{display:flex;align-items:center;justify-content:center;gap:12px;margin:36px 0 32px}
-.mini::before,.mini::after{content:"";height:1px;width:56px;background:var(--line)}
-.mini i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.stanza.right .mini{justify-content:center}
-@media (max-width:720px){
-  .stanza{grid-template-columns:1fr;gap:32px;padding:32px 0}
-  .stanza.right .photo,.stanza.right .verse{order:initial}
-  .stanza .verse,.stanza.right .verse{text-align:center}
-  .top{padding:64px 0 40px}
-  .divider{flex-direction:row;gap:12px;padding:8px 0}
-  .divider::before,.divider::after{width:56px;height:1px}
-}
-</style>
-</head>
-<body>
-<main class="wrap">
+      .mini {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 36px 0 32px;
+      }
+      .mini::before,
+      .mini::after {
+        content: "";
+        height: 1px;
+        width: 56px;
+        background: var(--line);
+      }
+      .mini i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .stanza.right .mini {
+        justify-content: center;
+      }
+      @media (max-width: 720px) {
+        .stanza {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding: 32px 0;
+        }
+        .stanza.right .photo,
+        .stanza.right .verse {
+          order: initial;
+        }
+        .stanza .verse,
+        .stanza.right .verse {
+          text-align: center;
+        }
+        .top {
+          padding: 64px 0 40px;
+        }
+        .divider {
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 0;
+        }
+        .divider::before,
+        .divider::after {
+          width: 56px;
+          height: 1px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- ESPAÇO: título/mensagem do topo (edite o texto abaixo) -->
+      <header class="top">
+        <h1>[Título do site]</h1>
+        <p>[Mensagem de abertura]</p>
+      </header>
 
-  <!-- ESPAÇO: título/mensagem do topo (edite o texto abaixo) -->
-  <header class="top">
-    <h1>[Título do site]</h1>
-    <p>[Mensagem de abertura]</p>
-  </header>
+      <!-- 18 trechos: edite a lista TRECHOS no script no fim do arquivo -->
+      <section class="poem" id="poem" aria-label="Poema"></section>
 
-  <!-- 18 trechos: edite a lista TRECHOS no script no fim do arquivo -->
-  <section class="poem" id="poem" aria-label="Poema"></section>
+      <!-- ESPAÇO: mensagem final (edite o texto abaixo) -->
+      <footer class="end">
+        <p>[Mensagem final]</p>
+      </footer>
+    </main>
 
-  <!-- ESPAÇO: mensagem final (edite o texto abaixo) -->
-  <footer class="end">
-    <p>[Mensagem final]</p>
-  </footer>
+    <script>
+      var D = [];
+      function T(m, c, t) {
+        D.push({ m: m, c: c, t: t.trim() });
+      }
 
-</main>
-
-<script>
-var D = [];
-function T(m, c, t) { D.push({ m: m, c: c, t: t.trim() }); }
-
-T("Ainda Gosto Dela","Skank",`Hoje acordei sem lembrar
+      T(
+        "Ainda Gosto Dela",
+        "Skank",
+        `Hoje acordei sem lembrar
 Se vivi ou se sonhei
 Quanto tempo vou esperar?
 Eu não sei o que eu vou fazer
@@ -121,14 +379,22 @@ Mas da janela já não entra luz
 E eu ainda penso nela
 Mas ela já não pensa mais em mim, em mim, não
 Só com ela eu quis ficar
-E agora ela me deixou`);
+E agora ela me deixou`,
+      );
 
-T("Every Breath You Take","The Police",`Desde que você se foi, eu tenho estado perdido, sem rumo
+      T(
+        "Every Breath You Take",
+        "The Police",
+        `Desde que você se foi, eu tenho estado perdido, sem rumo
 Eu sonho à noite e só consigo ver o seu rosto
 Eu olho em volta, mas é você que eu não consigo substituir
-Eu sinto tanto frio e anseio pelo seu abraço`);
+Eu sinto tanto frio e anseio pelo seu abraço`,
+      );
 
-T("Come & Get It","Selena Gomez",`Ficarei sentado bem aqui, pacientemente
+      T(
+        "Come & Get It",
+        "Selena Gomez",
+        `Ficarei sentado bem aqui, pacientemente
 O dia todo, a noite toda, eu estarei esperando
 Odeio o jeito que amo você
 Talvez eu esteja viciado para sempre
@@ -137,60 +403,96 @@ Não tenho arrependimentos
 Amo você demais, demais pra esconder
 Esse amor ainda não acabou
 Amarei você para toda vida, não sairei do seu lado
-Mesmo que você negue, não há como parar isso`);
+Mesmo que você negue, não há como parar isso`,
+      );
 
-T("Cant Remember to Forget You","Shakira",`A maneira como você me faz sentir, você tem controle sobre mim
+      T(
+        "Cant Remember to Forget You",
+        "Shakira",
+        `A maneira como você me faz sentir, você tem controle sobre mim
 Nunca conheci alguém tão diferente
 Não consigo me lembrar de te esquecer
 Mas quando você olha para mim
 Só me lembro de nós nos beijando
 Eu farei qualquer coisa por aquela garota
-Eu daria meu último centavo para abraçá-la hoje à noite`);
+Eu daria meu último centavo para abraçá-la hoje à noite`,
+      );
 
-T("Counting Star","One Republic",`Ultimamente
+      T(
+        "Counting Star",
+        "One Republic",
+        `Ultimamente
 Eu tenho perdido o sono
 Sonhando com o que poderíamos ser
 Mas, querida
-Eu sinto o seu amor e sinto ele queimar`);
+Eu sinto o seu amor e sinto ele queimar`,
+      );
 
-T("Feel It","d4vd",`Não posso deixar você ir embora
+      T(
+        "Feel It",
+        "d4vd",
+        `Não posso deixar você ir embora
 Eu sinto falta do sorriso no seu rosto
 Eu quero um sim, não quero incertezas, porque elas me deixam onde você me encontrou
 Por isso, não vá embora
 Eu simplesmente amo o jeito que você me faz sentir
 Estou apaixonado
 A única garota que eu amo e adoro
-Esse é o tipo de amor que você não pode ignorar`);
+Esse é o tipo de amor que você não pode ignorar`,
+      );
 
-T("Vagalumes","Pollo",`Pra te ver sorrir, eu posso colorir o céu de outra cor
+      T(
+        "Vagalumes",
+        "Pollo",
+        `Pra te ver sorrir, eu posso colorir o céu de outra cor
 Eu só quero amar você
 E quando amanhecer
-Eu quero acordar do seu lado`);
+Eu quero acordar do seu lado`,
+      );
 
-T("Has to be u","Thiago Sub",`Tem dias que me afundo tanto, tem que haver um jeito`);
+      T(
+        "Has to be u",
+        "Thiago Sub",
+        `Tem dias que me afundo tanto, tem que haver um jeito`,
+      );
 
-T("A Morte do Autotune","Matue",`Eu não sei pra onde ir, sinto um vazio por dentro
+      T(
+        "A Morte do Autotune",
+        "Matue",
+        `Eu não sei pra onde ir, sinto um vazio por dentro
 Me escondo pra fugir desse sentimento
 Mas ainda estou aqui, perdido no tempo
-Me sinto tão só, tão só, sem você aqui`);
+Me sinto tão só, tão só, sem você aqui`,
+      );
 
-T("Influencie","Veigh",`Por que você quer partir ao invés de resolver nossa situação?
+      T(
+        "Influencie",
+        "Veigh",
+        `Por que você quer partir ao invés de resolver nossa situação?
 No seu alcance de visão
 Talvez você já tenha visto um final
 E o seu futuro é refém do passado
 Não sei, não, temos nos afastado tanto
 Eu achei que fosse fácil
-Mesmo que não influencie, sempre fiz questão de te ve`);
+Mesmo que não influencie, sempre fiz questão de te ve`,
+      );
 
-T("Borboletas","Victor e Leo",`Percebo que o tempo já não passa
+      T(
+        "Borboletas",
+        "Victor e Leo",
+        `Percebo que o tempo já não passa
 Você diz que não tem graça amar assim
 Foi tudo tão bonito, mas voou pro infinito
 Não sei dizer o que mudou
 Mas nada está igual
 Numa noite estranha a gente se estranha e fica mal
-Você tenta provar que tudo em nós morreu`);
+Você tenta provar que tudo em nós morreu`,
+      );
 
-T("Caso Indefinido","Cristiano Araujo",`Será que alguém explica a nossa relação?
+      T(
+        "Caso Indefinido",
+        "Cristiano Araujo",
+        `Será que alguém explica a nossa relação?
 Um caso indefinido, mas rola paixão
 Adoro esse perigo, mexe demais comigo
 Mas não te tenho em minhas mãos
@@ -201,9 +503,13 @@ Passar a vida inteira juntos
 Um minuto, uma hora, não importa o tempo
 A gente casa ou enrola
 O que eu mais quero é que você me queira
-Por um momento ou pra vida inteira`);
+Por um momento ou pra vida inteira`,
+      );
 
-T("Cartas","Tarcis, Amanda Sarmento e Vnd",`A distância deixou de luto
+      T(
+        "Cartas",
+        "Tarcis, Amanda Sarmento e Vnd",
+        `A distância deixou de luto
 Cartas pra um ser divino
 Nem sei como eu consigo
 Hoje você sente tão pouco
@@ -225,17 +531,25 @@ Escrevo carta a um ser divino
 Além das tardes e sorrisos
 Além das brigas o solstícios
 As promessas que eu te fiz
-Eu irei cumprir`);
+Eu irei cumprir`,
+      );
 
-T("Tom Ford","Alee e Habs",`Você foi embora e levou minha sorte
+      T(
+        "Tom Ford",
+        "Alee e Habs",
+        `Você foi embora e levou minha sorte
 Eu me perguntando como pode
 Você fazia eu me sentir tão forte
 Amor, não importa o tempo que passar
 Tô esperando você me ligar
 Com todo meu defeito, amor
-Quero que se foda quem errou`);
+Quero que se foda quem errou`,
+      );
 
-T("Nocaute","Jorge e Matheus",`Olha aí
+      T(
+        "Nocaute",
+        "Jorge e Matheus",
+        `Olha aí
 O meu coração indo contra a razão
 O sentimento não se desfez
 O tempo passou, a vida mudou
@@ -243,18 +557,26 @@ Mas eu continuo seu
 Ainda sou o mesmo bobo apaixonado
 Se eu estou errado, não quero nem saber
 Eu só sei que a vida é mais colorida
-Com você`);
+Com você`,
+      );
 
-T("Seu Astral","Jorge e Matheus",`Vejo imagens, retratos de nós
+      T(
+        "Seu Astral",
+        "Jorge e Matheus",
+        `Vejo imagens, retratos de nós
 Ouço baixinho o som da sua voz
 Dizendo pra mim que
 Esse amor que está em mim é tão real
 Eu viajei no seu olhar
 No teu sorriso, nos teus segredos
 Eu descobri o que é amar
-Pelo toque dos seus beijos`);
+Pelo toque dos seus beijos`,
+      );
 
-T("Dou a vida por um beijo","Zezé Di Camargo & Luciano",`Morro de saudade
+      T(
+        "Dou a vida por um beijo",
+        "Zezé Di Camargo & Luciano",
+        `Morro de saudade
 Dá uma vontade
 De gritar seu nome
 Quase uma loucura
@@ -270,9 +592,13 @@ O meu sonho é você
 Eu te amo
 É paixão que não tem fim
 Dou a vida por um beijo
-Quero ter você pra mim`);
+Quero ter você pra mim`,
+      );
 
-T("Maps","Maroon 5",`Sinto falta do sabor de uma vida doce
+      T(
+        "Maps",
+        "Maroon 5",
+        `Sinto falta do sabor de uma vida doce
 Sinto falta das conversas
 Gosto de pensar que tínhamos tudo
 Eu estava lá por você nas suas horas mais difíceis
@@ -286,17 +612,29 @@ Eu ouço sua voz enquanto durmo
 É difícil resistir à tentação
 Pois algo estranho me tomou
 E agora eu não consigo te esquecer
-Simplesmente não consigo te esquecer`);
+Simplesmente não consigo te esquecer`,
+      );
 
-T("Aquela Pessoa","Henrique e Juliano",`Quando quiser, nunca vai deixar de ser o que é
-Não precisa dia e nem hora pra chegar`);
+      T(
+        "Aquela Pessoa",
+        "Henrique e Juliano",
+        `Quando quiser, nunca vai deixar de ser o que é
+Não precisa dia e nem hora pra chegar`,
+      );
 
-T("Love me Like you do","Ellie Goulding",`Você é a luz, você é a noite
+      T(
+        "Love me Like you do",
+        "Ellie Goulding",
+        `Você é a luz, você é a noite
 Você é a cor do meu sangue
 Você é a cura, você é a dor
-Você é a única coisa que quero tocar`);
+Você é a única coisa que quero tocar`,
+      );
 
-T("Mina do Condominio","Seu Jorge",`Seu cabelo me alucina
+      T(
+        "Mina do Condominio",
+        "Seu Jorge",
+        `Seu cabelo me alucina
 Sua boca me devora
 Sua voz me ilumina
 Seu olhar me apavora
@@ -310,61 +648,97 @@ Minha gata, minha sina
 Minha musa, minha vida
 Minha Monalisa
 Minha Vênus, minha deusa
-Quero seu fascínio`);
+Quero seu fascínio`,
+      );
 
-T("All of me","John Legend",`Porque tudo de mim
+      T(
+        "All of me",
+        "John Legend",
+        `Porque tudo de mim
 Ama tudo em você
 Amo as suas curvas e seus contornos
 Todas as suas imperfeições perfeitas
 Eu vou dar tudo de mim para você
-Você é o meu fim e o meu começo`);
+Você é o meu fim e o meu começo`,
+      );
 
-T("Os Anjos Cantam","Jorge e Matheus",`Vi que era amor
+      T(
+        "Os Anjos Cantam",
+        "Jorge e Matheus",
+        `Vi que era amor
 No momento em que a gente se encontrou
 No segundo instante, vi que era você
 Nosso amor veio de outras vidas
 Eu vou te amar nas outras vidas que virão
-É que você nasceu pra ser minha`);
+É que você nasceu pra ser minha`,
+      );
 
-T("Amo Noite e Dia","Jorge e Matheus",`Um pedaço do meu peito bem colado ao teu
+      T(
+        "Amo Noite e Dia",
+        "Jorge e Matheus",
+        `Um pedaço do meu peito bem colado ao teu
 Alguma chave, algum segredo, que me prende ao seu
 Um jeito perigoso de me conquistar
 Teu jeito tão gostoso de me abraçar
 Eu busco às vezes nos detalhes encontrar você
 Passa o dia, passa a noite, tô apaixonado
 Coração no peito sofre sem você do lado
-Saiba que eu te amo, amo noite e dia`);
+Saiba que eu te amo, amo noite e dia`,
+      );
 
-T("Talking to the Moon","Bruno Mars",`Eu sei que você está em algum lugar lá fora
+      T(
+        "Talking to the Moon",
+        "Bruno Mars",
+        `Eu sei que você está em algum lugar lá fora
 Em algum lugar longe
 Eu quero você de volta
-Você é tudo que eu tive`);
+Você é tudo que eu tive`,
+      );
 
-T("Nothing Compares 2 U","Sinead O'Connor",`Nada se compara a você
+      T(
+        "Nothing Compares 2 U",
+        "Sinead O'Connor",
+        `Nada se compara a você
 Sei que viver com você, amor, era difícil às vezes
-Mas estou disposto a tentar novamente`);
+Mas estou disposto a tentar novamente`,
+      );
 
-T("I Want to Know What Love is","Foreigner",`Eu quero saber o que é o amor
+      T(
+        "I Want to Know What Love is",
+        "Foreigner",
+        `Eu quero saber o que é o amor
 Eu quero que você me mostre
 Eu quero sentir o que é o amor
-Eu sei que você pode me mostrar`);
+Eu sei que você pode me mostrar`,
+      );
 
-T("Love on the Brain","Rihanna",`Não pare de me amar
+      T(
+        "Love on the Brain",
+        "Rihanna",
+        `Não pare de me amar
 Não desista de me amar
 Apenas comece a me amar
 Não importa o que eu faça, eu não sou bom sem você
 Amor, continue me amando
 Apenas me ame
-Tudo que você precisa fazer é me amar`);
+Tudo que você precisa fazer é me amar`,
+      );
 
-T("Rather be","Clean Bandit",`Mas enquanto você estiver comigo
+      T(
+        "Rather be",
+        "Clean Bandit",
+        `Mas enquanto você estiver comigo
 Não há nenhum lugar em que eu prefira estar
 Eu esperaria para sempre
 Enquanto eu estiver com você
 Meu coração vai continuar batendo
-Se você me desse uma chance, eu aproveitaria`);
+Se você me desse uma chance, eu aproveitaria`,
+      );
 
-T("Just Give me a Reason","P!nk",`Me diz se cansou
+      T(
+        "Just Give me a Reason",
+        "P!nk",
+        `Me diz se cansou
 Do nosso amor
 Só me dê um motivo, até um pequeno já é suficiente
 Só um segundo, não estamos quebrados, só tortos
@@ -372,20 +746,32 @@ E podemos aprender a amar de novo
 Está nas estrelas
 Desculpe, eu não entendo
 De onde tudo isso está vindo
-Pensei que estávamos bem`);
+Pensei que estávamos bem`,
+      );
 
-T("I Was Made for Lovin’ You","Kiss",`Eu fui feito para amar você, querida
+      T(
+        "I Was Made for Lovin’ You",
+        "Kiss",
+        `Eu fui feito para amar você, querida
 Você foi feita para me amar
 E eu não consigo me cansar de você querida
-Você pode se cansar de mim?`);
+Você pode se cansar de mim?`,
+      );
 
-T("Somebody That i Used to Know","Gotye",`De vez em quando penso nos momentos em que estávamos juntos
+      T(
+        "Somebody That i Used to Know",
+        "Gotye",
+        `De vez em quando penso nos momentos em que estávamos juntos
 Como na vez em que você disse que se sentia feliz
 Eu disse a mim mesmo que você era a pessoa certa para mim
 Mas você não precisava me afastar
-Me trata como um estranho e isso é muito difícil`);
+Me trata como um estranho e isso é muito difícil`,
+      );
 
-T("Reflections","The Neighbourhood",`Eu tentei estender a mão para você
+      T(
+        "Reflections",
+        "The Neighbourhood",
+        `Eu tentei estender a mão para você
 Poderia, deveria, mas você nunca pegou
 Gostaria que você quisesse um pouco
 Eu nunca conheci alguém como você, alguém
@@ -395,115 +781,168 @@ Espero que conserte o que quer que esteja quebrado
 Não sei
 Como ficar sozinho
 Então, não vá, apenas fique
-Eu sei que você está cansada, sei que você tentou`);
+Eu sei que você está cansada, sei que você tentou`,
+      );
 
-T("Payphone","Maroon 5",`Para onde foram os momentos?
+      T(
+        "Payphone",
+        "Maroon 5",
+        `Para onde foram os momentos?
 Meu bem, está tudo errado
 Cadê os planos que fizemos para nós dois
 Difícil imaginar
 Que você não está aqui do meu lado
 Você diz que é tarde demais para consertar as coisas
-Mas é tarde demais para tentar?`);
+Mas é tarde demais para tentar?`,
+      );
 
-T("Madonna","Klisman",`Só mais uma chance, baby`);
+      T("Madonna", "Klisman", `Só mais uma chance, baby`);
 
-/* Primeira letra de cada linha em maiúscula; o resto fica exatamente como está */
-function cap(t) {
-  return t.split("\n").map(function (l) { return l.charAt(0).toUpperCase() + l.slice(1); }).join("\n");
-}
-/* Fotos: coloque o endereço da imagem de cada grupo aqui (18 grupos, 2 trechos por foto) */
-var FOTOS = [];
-/* Frases escritas à mão no verso de cada foto (uma por foto, na ordem) */
-var FRASES = [];
+      /* Primeira letra de cada linha em maiúscula; o resto fica exatamente como está */
+      function cap(t) {
+        return t
+          .split("\n")
+          .map(function (l) {
+            return l.charAt(0).toUpperCase() + l.slice(1);
+          })
+          .join("\n");
+      }
+      /* Fotos: coloque o endereço da imagem de cada grupo aqui (18 grupos, 2 trechos por foto) */
+      var FOTOS = [];
+      /* Frases escritas à mão no verso de cada foto (uma por foto, na ordem) */
+      var FRASES = [];
 
-var modal = document.createElement("div");
-modal.className = "modal"; modal.hidden = true;
-modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", "Verso da foto");
-modal.innerHTML = '<div class="flip"><div class="back"><p class="hand"></p></div></div><button class="close" type="button">Fechar</button>';
-document.body.appendChild(modal);
-var lastOpener = null;
-function openBack(i, opener) {
-  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-  modal.classList.remove("closing");
-  lastOpener = opener;
-  modal.querySelector(".hand").textContent = FRASES[i] || "[Frase da foto " + (i + 1) + "]";
-  modal.hidden = false;
-  modal.classList.remove("open"); void modal.offsetWidth; modal.classList.add("open");
-  modal.querySelector(".close").focus();
-}
-var closeTimer = null;
-function closeBack() {
-  if (closeTimer) return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  modal.classList.remove("open"); modal.classList.add("closing");
-  closeTimer = setTimeout(function () {
-    modal.hidden = true; modal.classList.remove("closing"); closeTimer = null;
-    if (lastOpener) lastOpener.focus();
-  }, reduce ? 0 : 400);
-}
-modal.addEventListener("click", function (e) { if (e.target === modal || e.target.className === "close") closeBack(); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeBack(); });
-function bindBack(el, i) {
-  el.setAttribute("role", "button"); el.tabIndex = 0;
-  el.setAttribute("aria-label", "Virar a foto " + (i + 1) + " para ver o verso");
-  el.addEventListener("click", function () { openBack(i, el); });
-  el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBack(i, el); } });
-}
+      var modal = document.createElement("div");
+      modal.className = "modal";
+      modal.hidden = true;
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "Verso da foto");
+      modal.innerHTML =
+        '<div class="flip"><div class="back"><p class="hand"></p></div></div><button class="close" type="button">Fechar</button>';
+      document.body.appendChild(modal);
+      var lastOpener = null;
+      function openBack(i, opener) {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        modal.classList.remove("closing");
+        lastOpener = opener;
+        modal.querySelector(".hand").textContent =
+          FRASES[i] || "[Frase da foto " + (i + 1) + "]";
+        modal.hidden = false;
+        modal.classList.remove("open");
+        void modal.offsetWidth;
+        modal.classList.add("open");
+        modal.querySelector(".close").focus();
+      }
+      var closeTimer = null;
+      function closeBack() {
+        if (closeTimer) return;
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        modal.classList.remove("open");
+        modal.classList.add("closing");
+        closeTimer = setTimeout(
+          function () {
+            modal.hidden = true;
+            modal.classList.remove("closing");
+            closeTimer = null;
+            if (lastOpener) lastOpener.focus();
+          },
+          reduce ? 0 : 400,
+        );
+      }
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal || e.target.className === "close") closeBack();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !modal.hidden) closeBack();
+      });
+      function bindBack(el, i) {
+        el.setAttribute("role", "button");
+        el.tabIndex = 0;
+        el.setAttribute(
+          "aria-label",
+          "Virar a foto " + (i + 1) + " para ver o verso",
+        );
+        el.addEventListener("click", function () {
+          openBack(i, el);
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openBack(i, el);
+          }
+        });
+      }
 
-var poem = document.getElementById("poem");
-var groups = Math.ceil(D.length / 2);
-for (var g = 0; g < groups; g++) {
-  var s = document.createElement("article");
-  s.className = "stanza " + (g % 2 === 0 ? "left" : "right");
+      var poem = document.getElementById("poem");
+      var groups = Math.ceil(D.length / 2);
+      for (var g = 0; g < groups; g++) {
+        var s = document.createElement("article");
+        s.className = "stanza " + (g % 2 === 0 ? "left" : "right");
 
-  var photo = document.createElement("div");
-  photo.className = "photo";
-  var pol = document.createElement("div");
-  pol.className = "polaroid";
-  bindBack(pol, g);
-  if (FOTOS[g]) {
-    var img = document.createElement("img");
-    img.src = FOTOS[g]; img.alt = "Foto " + (g + 1); img.loading = "lazy";
-    pol.appendChild(img);
-  } else {
-    var slot = document.createElement("div");
-    slot.className = "slot";
-    slot.textContent = "Espaço para a foto " + (g + 1);
-    pol.appendChild(slot);
-  }
-  photo.appendChild(pol);
+        var photo = document.createElement("div");
+        photo.className = "photo";
+        var pol = document.createElement("div");
+        pol.className = "polaroid";
+        bindBack(pol, g);
+        if (FOTOS[g]) {
+          var img = document.createElement("img");
+          img.src = FOTOS[g];
+          img.alt = "Foto " + (g + 1);
+          img.loading = "lazy";
+          pol.appendChild(img);
+        } else {
+          var slot = document.createElement("div");
+          slot.className = "slot";
+          slot.textContent = "Espaço para a foto " + (g + 1);
+          pol.appendChild(slot);
+        }
+        photo.appendChild(pol);
 
-  var verse = document.createElement("div");
-  verse.className = "verse";
-  for (var k = 0; k < 2; k++) {
-    var t = D[g * 2 + k];
-    if (!t) break;
-    if (k === 1) {
-      var mini = document.createElement("div");
-      mini.className = "mini"; mini.setAttribute("aria-hidden", "true");
-      mini.appendChild(document.createElement("i"));
-      verse.appendChild(mini);
-    }
-    var song = document.createElement("p");
-    song.className = "song";
-    var b = document.createElement("b"); b.textContent = t.m;
-    var sp = document.createElement("span"); sp.textContent = t.c;
-    song.appendChild(b); song.appendChild(sp);
-    var ly = document.createElement("p");
-    ly.className = "lyric"; ly.textContent = cap(t.t);
-    verse.appendChild(song); verse.appendChild(ly);
-  }
+        var verse = document.createElement("div");
+        verse.className = "verse";
+        for (var k = 0; k < 2; k++) {
+          var t = D[g * 2 + k];
+          if (!t) break;
+          if (k === 1) {
+            var mini = document.createElement("div");
+            mini.className = "mini";
+            mini.setAttribute("aria-hidden", "true");
+            mini.appendChild(document.createElement("i"));
+            verse.appendChild(mini);
+          }
+          var song = document.createElement("p");
+          song.className = "song";
+          var b = document.createElement("b");
+          b.textContent = t.m;
+          var sp = document.createElement("span");
+          sp.textContent = t.c;
+          song.appendChild(b);
+          song.appendChild(sp);
+          var ly = document.createElement("p");
+          ly.className = "lyric";
+          ly.textContent = cap(t.t);
+          verse.appendChild(song);
+          verse.appendChild(ly);
+        }
 
-  s.appendChild(photo); s.appendChild(verse);
-  poem.appendChild(s);
+        s.appendChild(photo);
+        s.appendChild(verse);
+        poem.appendChild(s);
 
-  if (g < groups - 1) {
-    var d = document.createElement("div");
-    d.className = "divider"; d.setAttribute("aria-hidden", "true");
-    d.appendChild(document.createElement("i"));
-    poem.appendChild(d);
-  }
-}
-</script>
-</body>
+        if (g < groups - 1) {
+          var d = document.createElement("div");
+          d.className = "divider";
+          d.setAttribute("aria-hidden", "true");
+          d.appendChild(document.createElement("i"));
+          poem.appendChild(d);
+        }
+      }
+    </script>
+  </body>
 </html>
